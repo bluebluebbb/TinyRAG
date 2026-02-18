@@ -49,9 +49,13 @@ class OpenAIEmbedding(BaseEmbeddings):
         super().__init__(path, is_api)
         if self.is_api:
             from openai import OpenAI
-            self.client = OpenAI()
-            self.client.api_key = os.getenv("OPENAI_API_KEY")
-            self.client.base_url = os.getenv("OPENAI_BASE_URL")
+            api_key = os.getenv("OPENAI_API_KEY")
+            if not api_key:
+                raise ValueError("OPENAI_API_KEY is not set")
+            self.client = OpenAI(
+                api_key=api_key,
+                base_url=os.getenv("OPENAI_BASE_URL"),
+            )
 
     def get_embedding(self, text: str, model: str = "text-embedding-3-large") -> List[float]:
         if self.is_api:
@@ -158,9 +162,13 @@ class BgeWithAPIEmbedding(BaseEmbeddings):
         super().__init__(path, is_api)
         if self.is_api:
             from openai import OpenAI
-            self.client = OpenAI()
-            self.client.api_key = os.getenv("SILICONFLOW_API_KEY")
-            self.client.base_url = os.getenv("SILICONFLOW_BASE_URL")
+            api_key = os.getenv("SILICONFLOW_API_KEY")
+            if not api_key:
+                raise ValueError("SILICONFLOW_API_KEY is not set")
+            self.client = OpenAI(
+                api_key=api_key,
+                base_url=os.getenv("SILICONFLOW_BASE_URL"),
+            )
 
     def get_embedding(self, text: str, model: str = "BAAI/bge-m3") -> List[float]:
         if self.is_api:

@@ -1,7 +1,7 @@
 from RAG.VectorBase import VectorStore
 from RAG.utils import ReadFiles
-from RAG.LLM import OpenAIChat, InternLMChat
-from RAG.Embeddings import JinaEmbedding, ZhipuEmbedding
+from RAG.LLM import OpenAIChat, InternLMChat, SiliconflowChat
+from RAG.Embeddings import BgeWithAPIEmbedding, JinaEmbedding, ZhipuEmbedding
 
 
 # 没有保存数据库
@@ -27,9 +27,11 @@ vector.load_vector('./storage') # 加载本地的数据库
 
 question = '逆向纠错的原理是什么？'
 
-embedding = ZhipuEmbedding() # 创建EmbeddingModel
+# embedding = ZhipuEmbedding() # 创建EmbeddingModel
+embedding = BgeWithAPIEmbedding()
 
 content = vector.query(question, EmbeddingModel=embedding, k=1)[0]
-chat = OpenAIChat(model='gpt-3.5-turbo-1106')
+# chat = OpenAIChat(model='gpt-3.5-turbo-1106')
+chat = SiliconflowChat(model="Qwen/Qwen2.5-7B-Instruct")
 print(chat.chat(question, [], content))
 

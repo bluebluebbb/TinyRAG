@@ -47,9 +47,13 @@ class OpenAIChat(BaseModel):
 
     def chat(self, prompt: str, history: List[dict], content: str) -> str:
         from openai import OpenAI
-        client = OpenAI()
-        client.api_key = os.getenv("OPENAI_API_KEY")   
-        client.base_url = os.getenv("OPENAI_BASE_URL")
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            raise ValueError("OPENAI_API_KEY is not set")
+        client = OpenAI(
+            api_key=api_key,
+            base_url=os.getenv("OPENAI_BASE_URL"),
+        )
         history.append({'role': 'user', 'content': PROMPT_TEMPLATE['RAG_PROMPT_TEMPALTE'].format(question=prompt, context=content)})
         response = client.chat.completions.create(
             model=self.model,
@@ -119,9 +123,13 @@ class SiliconflowChat(BaseModel):
 
     def chat(self, prompt: str, history: List[dict], content: str) -> str:
         from openai import OpenAI
-        client = OpenAI()
-        client.api_key = os.getenv("SILICONFLOW_API_KEY")   
-        client.base_url = os.getenv("SILICONFLOW_BASE_URL")
+        api_key = os.getenv("SILICONFLOW_API_KEY")
+        if not api_key:
+            raise ValueError("SILICONFLOW_API_KEY is not set")
+        client = OpenAI(
+            api_key=api_key,
+            base_url=os.getenv("SILICONFLOW_BASE_URL"),
+        )
         final_prompt={'role': 'user', 'content': PROMPT_TEMPLATE['RAG_PROMPT_TEMPALTE'].format(question=prompt, context=content)}
         print("---------------------input---------------------")
         print(final_prompt)
